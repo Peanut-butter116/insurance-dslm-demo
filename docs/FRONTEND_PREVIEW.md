@@ -1,6 +1,6 @@
 # Public website preview
 
-Verified URL: https://peanut-butter116.github.io/insurance-dslm-demo/
+The public Pages root is the [saved-example demo](https://peanut-butter116.github.io/insurance-dslm-demo/). See the [handover manual](./handover.html). This document covers the separate [original Stlite technical preview](https://peanut-butter116.github.io/insurance-dslm-demo/research-preview.html).
 
 The same `app.py` runs through Stlite in the browser, hosted on free GitHub Pages
 from this repository's feature branch `/docs`. This is a functioning interactive

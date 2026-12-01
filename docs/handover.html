@@ -13,7 +13,7 @@
 <main>
 <a href="./">Back to the demo</a>
 <h1>Insurance QA handover</h1>
-<p>For Rama, Tushar and colleagues deploying a copy or running a private dataset test.</p>
+<p>For colleagues deploying a copy or running a private dataset test.</p>
 <section>
 <h2>Try the saved examples</h2>
 <ol>
@@ -33,7 +33,7 @@ python3 scripts/audit_public.py
 PREVIEW=$(mktemp -d)
 ln -s "$PWD/docs" "$PREVIEW/insurance-dslm-demo"
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$PREVIEW"</code></pre>
-<p>Open <code>http://127.0.0.1:8765/insurance-dslm-demo/</code>. Verify the answer, citation focus, refusal and unmatched status. To deploy, fork the repository, push the reviewed branch to the fork, then choose <strong>Settings → Pages → Deploy from a branch</strong>. Select that branch and <code>/docs</code>. The original site publishes from <code>codex/live-inference-demo</code> and <code>/docs</code>. Keep the relative links so your fork works under its project path. Check the Pages build and then repeat the browser checks at the published URL.</p>
+<p>Open <code>http://localhost:8765/insurance-dslm-demo/</code>. Verify the answer, citation focus, refusal and unmatched status. To deploy, fork the repository, push the reviewed branch to the fork, then choose <strong>Settings → Pages → Deploy from a branch</strong>. Select that branch and <code>/docs</code>. The original site publishes from <code>codex/live-inference-demo</code> and <code>/docs</code>. Keep the relative links so your fork works under its project path. Check the Pages build and then repeat the browser checks at the published URL.</p>
 <h3>Add a public example</h3>
 <p>Edit <code>docs/public-examples.json</code>. Keep <code>schema_version: 1</code> and <code>kind: prepared_public_examples</code>. Each example has a unique <code>id</code>, <code>title</code>, <code>question</code>, <code>answer</code>, <code>outcome</code> and <code>passages</code>. The outcome is <code>answer</code> or <code>insufficient_evidence</code>. For a cited passage use <code>publisher</code>, <code>document</code>, <code>summary</code>, an HTTPS <code>url</code>, and a <code>section</code> or <code>page</code> if available. For a refusal with no applicable wording use <code>[]</code>. Publish only prepared examples and excerpts cleared for public display. Adding entries here only changes the saved website examples.</p>
 </section>
@@ -44,7 +44,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory "$PREVIEW"</code></pre>
 <p>Use UTF-8 JSON Lines. Each questions row has a unique <code>id</code>, non-empty <code>question</code> and optional <code>persona</code> (<code>end_user</code>, <code>handler</code> or <code>buyer</code>). Each contexts row has the matching <code>qid</code> and up to six ordered <code>chunks</code>. A chunk has <code>id</code>, <code>text</code>, and <code>meta</code> with the required citation fields below. An empty array is valid for a deliberate missing-evidence case. This fictional example can be shared.</p>
 <pre><code>{"id":"sample-01","question":"When does the fictional cover pay for glass repair?","persona":"end_user"}
 {"qid":"sample-01","chunks":[{"id":"sample-glass","text":"Fictional cover pays for glass chip repair after an approved claim.","meta":{"insurer":"Example Mutual","doc_short":"Sample Motor","filename":"sample-motor.pdf","section_id":"G1","section_title":"Glass repair","page":1}}]}</code></pre>
-<p>Put the first line in <code>questions.jsonl</code> and the second in <code>contexts.jsonl</code>. Add one row to each file for each new question. Preserve reviewed order and record which policy editions apply. To retrieve for new documents, put approved PDFs in an isolated private corpus’s <code>data/raw_pdfs</code>, configure the original Nomic embedding service at the research runtime’s loopback endpoint, and build a fresh Chroma index using the research checkout. Use the original BGE reranker. For evaluation of an existing frozen batch, pass its saved contexts unchanged.</p>
+<p>Put the first line in <code>questions.jsonl</code> and the second in <code>contexts.jsonl</code>. Add one row to each file for each new question. Preserve reviewed order and record which policy editions apply. To retrieve for new documents, put approved PDFs in an isolated private corpus’s <code>data/raw_pdfs</code>, configure <code>text-embedding-nomic-embed-text-v1.5</code> in LM Studio at <code>http://localhost:1234/v1</code>, and build a fresh Chroma index using the research checkout. Use the original <code>BAAI/bge-reranker-base</code> reranker. For evaluation of an existing frozen batch, pass its saved contexts unchanged.</p>
 <pre><code>cd "$RESEARCH_ROOT"
 python3 -m pip install -r requirements-retrieval.txt
 POLICY_QA_HOME="$PRIVATE_CORPUS" python3 src/ingest.py

@@ -84,7 +84,7 @@ question.addEventListener("input", () => showStatus("Ready", "Choose Show saved 
 
 async function load() {
   try {
-    const response = await fetch("./public-examples.json");
+    const response = await fetch("./public-examples.json?v=2");
     if (!response.ok) throw new Error("Examples unavailable");
     const bundle = await response.json();
     if (bundle.schema_version !== 1 || bundle.kind !== "prepared_public_examples" ||

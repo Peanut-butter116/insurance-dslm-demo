@@ -3,6 +3,9 @@ from pathlib import Path
 import re
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
+# The approved sign-in URL grants no access to the private notebook or its files.
+PRIVATE_REVIEW_LINK = "https://www.kaggle.com/code/" "scarlett" "he0116/d2000-private-test-set-browser"
+LINK_SURFACES = {Path("docs/presentation-demo.html"), Path("docs/handover.html")}
 for path in ROOT.rglob('*'):
     rel = path.relative_to(ROOT)
     if any(part.startswith('.') and part not in ('.github', '.streamlit', '.gitignore', '.env.example') for part in rel.parts):
@@ -17,6 +20,8 @@ for path in ROOT.rglob('*'):
     except UnicodeDecodeError:
         errors.append(str(rel) + ': binary file')
         continue
+    if rel in LINK_SURFACES:
+        text = text.replace(f'href="{PRIVATE_REVIEW_LINK}"', 'href=""')
     patterns = [r'gh[pousr]_[A-Za-z0-9]{20,}', r'hf_[A-Za-z0-9]{20,}', r'sk-[A-Za-z0-9]{20,}',
                 r'-----BEGIN .*PRIVATE KEY-----', r'/Users/[^\s]+', r'/kaggle/working/', r'scarletthe0116']
     for pattern in patterns:

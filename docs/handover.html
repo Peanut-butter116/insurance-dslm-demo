@@ -24,6 +24,16 @@
 <p>Text entry looks for the saved wording, ignoring case and whitespace. An unmatched question displays <strong>No saved answer</strong>. The browser fetches a small static examples bundle and sends no questions or evidence to a server. The public site has no inference backend.</p>
 </section>
 <section>
+<h2>Review the private test set (76)</h2>
+<p><a href="https://www.kaggle.com/code/scarletthe0116/d2000-private-test-set-browser">Open private test set</a> in Kaggle. Sign in with an account that already has access to the private notebook. The public site link provides navigation. Access is managed by the notebook owner.</p>
+<ol>
+<li>Open the notebook’s saved <strong>Test set (76)</strong> view. Search by question wording, ID, or status. For example, search <code>false refusal</code> or <code>parse failure</code>.</li>
+<li>Select a result or use <strong>Previous</strong> and <strong>Next</strong>. The position always refers to the full set of 76. <strong>Benchmark</strong> describes answerability. <strong>Model</strong> reports whether the saved response answered or refused.</li>
+<li>Click a citation to open and focus its matching extract. The evidence panel shows all passages supplied with the question. Missing matches are labelled. Where citation parsing failed, the saved response is shown in plain text.</li>
+</ol>
+<p>The review uses the original saved D2000 Ministral‑3B SFT + RAG responses at temperature 0.5 before Qwen. The public illustrative examples are outside the 76. Reviewer access to the questions, answers and passages remains private.</p>
+</section>
+<section>
 <h2>Deploy a copy of the public site</h2>
 <p>Use Git, Python 3.11 or later, and access to the fork’s GitHub Pages settings. The public site requires no secrets, model weights, index, or GPU.</p>
 <pre><code>git clone --branch codex/live-inference-demo https://github.com/Peanut-butter116/insurance-dslm-demo.git

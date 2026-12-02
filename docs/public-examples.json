@@ -73,6 +73,86 @@
       "outcome": "insufficient_evidence",
       "answer": "I cannot verify motorbike rental cover abroad from the sources in this demonstration. Please consult the specific rental and insurance documents.",
       "passages": []
+    },
+    {
+      "id": "discount-gap",
+      "title": "No-claim discount after a break",
+      "question": "My last policy ended 18 months ago. Can I use my no-claim discount with Aviva Signature?",
+      "answer": "Yes, if you haven’t used that discount on another policy. Aviva accepts it for up to two years after the previous policy ends.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "No claim discount validity",
+          "summary": "An unused discount remains valid for two years after expiry.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "multicar-driver",
+      "title": "Driving a partner’s car on a multicar policy",
+      "question": "My partner and I have Aviva Signature multicar cover. Can I drive their car just because it’s on our policy?",
+      "answer": "Check the driver list for that car. You must be listed on that vehicle as its main driver or as a named driver.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Drivers on a multicar policy",
+          "summary": "Aviva records which drivers may use each vehicle individually.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "temporary-excess",
+      "title": "Excess on a temporary vehicle",
+      "question": "If I add a temporary vehicle to my Aviva Signature policy, when will I know the excess?",
+      "answer": "Aviva tells you the excess before you add the vehicle. You can check it again in the documents confirming the change.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Temporary vehicle excess",
+          "summary": "The excess is disclosed before the change and recorded in the confirmation documents.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "replacement",
+      "title": "Cover when replacing a car",
+      "question": "I’m swapping cars today under my Aviva Signature policy. When does cover on the old car end?",
+      "answer": "Once you have arranged the replacement, cover on the old car ends when you start driving the new one that day.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Replacing a vehicle",
+          "summary": "On changeover day, driving the replacement ends cover for the previous vehicle.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "foreign-use",
+      "title": "Adding foreign-use cover",
+      "question": "I already have Aviva Signature comprehensive cover. How do I add the foreign-use option?",
+      "answer": "Open your policy in MyAviva, select “Amend Options” and choose “Foreign use”. Check your policy documents for the exclusions.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Adding foreign use",
+          "summary": "Existing comprehensive customers can select this option in MyAviva.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
     }
   ]
 }

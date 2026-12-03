@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Mahindra | Insurance QA user manual</title>
+<style>
+:root{color:#172131;background:#f5f6f8;font:16px/1.55 system-ui,sans-serif}body{margin:0}header{background:#fff;border-bottom:3px solid #ba182a;padding:18px max(24px,calc((100vw - 900px)/2));font-weight:750;letter-spacing:.05em}main{max-width:900px;margin:28px auto;padding:0 24px 30px}section{background:white;border:1px solid #e1e5e9;border-radius:13px;padding:20px 24px;margin:16px 0}h1,h2,h3{line-height:1.2}h2{font-size:21px}a{color:#a6172a}pre{overflow:auto;padding:12px;background:#f5f6f8;border-radius:6px}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:left;border-bottom:1px solid #e1e5e9}.scroll{overflow:auto}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+</style>
+</head>
+<body>
+<header>TECH MAHINDRA | MAKERS LAB</header>
+<main>
+<a href="./">Back to the demo</a>
+<h1>Insurance QA handover</h1>
+<p>For colleagues deploying a copy or running a private dataset test.</p>
+<section>
+<h2>Try the saved examples</h2>
+<ol>
+<li>Open the <a href="./">demo</a>, select <strong>Courtesy car during repair</strong> and choose <strong>Show saved answer</strong>.</li>
+<li>Click <strong>[1]</strong> to focus the AXA source summary. The evidence card names the source and section and links to the <a href="https://www.axa.co.uk/car-insurance/courtesy-cars/">original insurer wording</a>. The summary is an authored paraphrase.</li>
+<li>Try <strong>Motorbike hire abroad · insufficient evidence</strong>. The saved refusal shows that the supplied material lacks an applicable clause. It leaves the actual coverage question open.</li>
+</ol>
+<p>Text entry looks for the saved wording, ignoring case and whitespace. An unmatched question displays <strong>No saved answer</strong>. The browser fetches a small static examples bundle and sends no questions or evidence to a server. The public site has no inference backend.</p>
+</section>
+<section>
+<h2>Review the 76-question test set</h2>
+<p><a href="./test-set.html">Browse all 76 questions and saved responses</a> without signing in. Search by question, ID or outcome, then select a question to expand its response.</p>
+<h3>Review the retrieved evidence in Kaggle</h3>
+<p><a href="https://www.kaggle.com/code/scarletthe0116/d2000-private-test-set-browser">Open private test set</a> in Kaggle. Sign in with an account that already has access to the private notebook. The public site link provides navigation. Access is managed by the notebook owner.</p>
+<ol>
+<li>Open the notebook’s saved <strong>Test set (76)</strong> view. Search by question wording, ID, or status. For example, search <code>false refusal</code> or <code>parse failure</code>.</li>
+<li>Select a result or use <strong>Previous</strong> and <strong>Next</strong>. The position always refers to the full set of 76. <strong>Benchmark</strong> describes answerability. <strong>Model</strong> reports whether the saved response answered or refused.</li>
+<li>Click a citation to open and focus its matching extract. The evidence panel shows all passages supplied with the question. Missing matches are labelled. Where citation parsing failed, the saved response is shown in plain text.</li>
+</ol>
+<p>The review uses the original saved D2000 Ministral‑3B SFT + RAG responses at temperature 0.5 before Qwen. The public illustrative examples are outside the 76. The full retrieved passage collection requires private notebook access.</p>
+</section>
+<section>
+<h2>Deploy a copy of the public site</h2>
+<p>Use Git, Python 3.11 or later, and access to the fork’s GitHub Pages settings. The public site requires no secrets, model weights, index, or GPU.</p>
+<pre><code>git clone --branch codex/live-inference-demo https://github.com/Peanut-butter116/insurance-dslm-demo.git
+cd insurance-dslm-demo
+python3 scripts/audit_public.py
+
+PREVIEW=$(mktemp -d)
+ln -s "$PWD/docs" "$PREVIEW/insurance-dslm-demo"
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$PREVIEW"</code></pre>
+<p>Open <code>http://localhost:8765/insurance-dslm-demo/</code>. Verify the answer, citation focus, refusal and unmatched status. To deploy, fork the repository, push the reviewed branch to the fork, then choose <strong>Settings → Pages → Deploy from a branch</strong>. Select that branch and <code>/docs</code>. The original site publishes from <code>codex/live-inference-demo</code> and <code>/docs</code>. Keep the relative links so your fork works under its project path. Check the Pages build and then repeat the browser checks at the published URL.</p>
+<h3>Add a public example</h3>
+<p>Edit <code>docs/public-examples.json</code>. Keep <code>schema_version: 1</code> and <code>kind: prepared_public_examples</code>. Each example has a unique <code>id</code>, <code>title</code>, <code>question</code>, <code>answer</code>, <code>outcome</code> and <code>passages</code>. The outcome is <code>answer</code> or <code>insufficient_evidence</code>. For a cited passage use <code>publisher</code>, <code>document</code>, <code>summary</code>, an HTTPS <code>url</code>, and a <code>section</code> or <code>page</code> if available. For a refusal with no applicable wording use <code>[]</code>. Publish only prepared examples and excerpts cleared for public display. Adding entries here only changes the saved website examples.</p>
+</section>
+<section>
+<h2>Test a larger dataset privately</h2>
+<p>Use a separate private directory, the project’s research code, and your own approved policy corpus. Ask the owner for the reviewed research source snapshot containing <code>cloud/d2000_evaluation/infer.py</code> and its imports, the exact D2000 adapter and matched configuration, and the matched inference receipt. The public research checkout suffices to prepare and inspect a fixture. Running the model also needs a private Kaggle notebook, free T4 quota, the matching CUDA/PyTorch runtime and access to the pinned base model. Keep policy documents, indexed text, outputs and manifests in the private workspace.</p>
+<h3>Prepare inputs</h3>
+<p>Use UTF-8 JSON Lines. Each questions row has a unique <code>id</code>, non-empty <code>question</code> and optional <code>persona</code> (<code>end_user</code>, <code>handler</code> or <code>buyer</code>). Each contexts row has the matching <code>qid</code> and up to six ordered <code>chunks</code>. A chunk has <code>id</code>, <code>text</code>, and <code>meta</code> with the required citation fields below. An empty array is valid for a deliberate missing-evidence case. This fictional example can be shared.</p>
+<pre><code>{"id":"sample-01","question":"When does the fictional cover pay for glass repair?","persona":"end_user"}
+{"qid":"sample-01","chunks":[{"id":"sample-glass","text":"Fictional cover pays for glass chip repair after an approved claim.","meta":{"insurer":"Example Mutual","doc_short":"Sample Motor","filename":"sample-motor.pdf","section_id":"G1","section_title":"Glass repair","page":1}}]}</code></pre>
+<p>Put the first line in <code>questions.jsonl</code> and the second in <code>contexts.jsonl</code>. Add one row to each file for each new question. Preserve reviewed order and record which policy editions apply. To retrieve for new documents, put approved PDFs in an isolated private corpus’s <code>data/raw_pdfs</code>, configure <code>text-embedding-nomic-embed-text-v1.5</code> in LM Studio at <code>http://localhost:1234/v1</code>, and build a fresh Chroma index using the research checkout. Use the original <code>BAAI/bge-reranker-base</code> reranker. For evaluation of an existing frozen batch, pass its saved contexts unchanged.</p>
+<pre><code>cd "$RESEARCH_ROOT"
+python3 -m pip install -r requirements-retrieval.txt
+POLICY_QA_HOME="$PRIVATE_CORPUS" python3 src/ingest.py
+cd "$DEMO_REPO"
+python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" prepare \
+  --questions "$PRIVATE_DIR/questions.jsonl" --index "$PRIVATE_CORPUS/chroma" \
+  --output "$PRIVATE_DIR/prepared-with-retrieval"</code></pre>
+<p>The research ingestion module resolves its corpus from <code>POLICY_QA_HOME</code> when it contains the research <code>src/common.py</code>. Use a dedicated private research copy for <code>PRIVATE_CORPUS</code>, with its own PDFs and index. Never point ingestion at the historical index, because ingestion replaces its collection.</p>
+<p>With already prepared passages, the following command needs no index, model or GPU. Set <code>DEMO_REPO</code>, <code>RESEARCH_ROOT</code>, and <code>PRIVATE_DIR</code> to the three directories described above.</p>
+<pre><code>cd "$DEMO_REPO"
+python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" prepare \
+  --questions "$PRIVATE_DIR/questions.jsonl" --contexts "$PRIVATE_DIR/contexts.jsonl" \
+  --output "$PRIVATE_DIR/prepared"</code></pre>
+<h3>Run and inspect the batch</h3>
+<p>In the private T4 notebook, use the matched environment from the owner’s receipt. It records <code>torch 2.11.0+cu128</code> and the versions locked in the research requirements. Use the same private research snapshot and copy in the demo repository’s code only. Define <code>D2000_ADAPTER</code> as the private adapter directory, <code>D2000_CONFIG</code> as the matched <code>config.json</code>, and <code>D2000_INFERENCE_RECEIPT</code> as the matched inference receipt file. No judge or inference API key is needed for this in-process batch. Mount private assets with the signed-in, authorised Kaggle account. Any artifact-reader credential used for mounting belongs in server-side secrets.</p>
+<pre><code>python3 -m pip install -r "$RESEARCH_ROOT/requirements-experiment.txt"
+python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" run \
+  --bundle "$PRIVATE_DIR/prepared" --runtime-receipt "$D2000_INFERENCE_RECEIPT" \
+  --adapter "$D2000_ADAPTER" --config "$D2000_CONFIG" --output "$PRIVATE_DIR/run-01"
+python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" inspect \
+  --bundle "$PRIVATE_DIR/prepared" --responses "$PRIVATE_DIR/run-01/predictions/d2000/responses.jsonl"</code></pre>
+<p>Choose a fresh output directory for each run. Verify 0.5 with sampling enabled, top-p 1.0, top-k 50, a 700-token cap and seed 0 reset per question in <code>predictions/d2000/receipt.json</code>. The runner verifies the exact adapter hash and effective settings against the matched receipt. Inspect saved answers and passages only within the private workspace. The inspection command counts refusals, parse coverage and citation-ID resolution. Correctness and policy support require separate marking against reviewed references. These new results are outside the historical benchmark and do not update the website. To show any new example publicly, have its question, answer and excerpts explicitly cleared before adding an entry to the public bundle.</p>
+<h3>Optional private serving</h3>
+<p>The evaluated D2000 model ran in private Kaggle batch inference. Public Pages serves prepared examples. The demo repository’s older optional interactive backend has its own D1000/D1500 registry and release controls. Follow the <a href="https://github.com/Peanut-butter116/insurance-dslm-demo/blob/codex/live-inference-demo/docs/DEPLOYMENT.md">private deployment runbook</a> for that infrastructure. For a future approved server-side frontend, its secret names are <code>INFERENCE_API_URL</code>, <code>INFERENCE_API_TOKEN</code> and <code>DEMO_ACCESS_CODE</code>, plus proxy secrets only if that platform is separately approved. Its backend uses <code>PRIVATE_SERVING_MANIFEST</code>. An authenticated D2000 interactive route still needs the approved D2000 adapter, matching retrieval assets, exact decoding and release verification. Keep that route off the public site until verified.</p>
+</section>
+<section>
+<h2>Why the evaluated configuration is 0.5 with Qwen disabled</h2>
+<p>The selected research configuration is D2000 Ministral‑3B SFT + RAG at temperature 0.5. D2000 source v4 had 1,988 unique source records and 1,633 final training rows. The public saved examples predate this model evaluation and were authored for the presentation. They illustrate the workflow.</p>
+<div class="scroll"><table>
+<thead><tr><th>Automated review outcome</th><th>0.5</th><th>0.8</th></tr></thead>
+<tbody>
+<tr><td>Fully correct across 67 answerable questions</td><td>39/67</td><td>42/67</td></tr>
+<tr><td>Fully correct and fully supported across 67</td><td>37/67</td><td>37/67</td></tr>
+<tr><td>Fully correct on 60 questions both answered</td><td>39/60</td><td>39/60</td></tr>
+</tbody></table></div>
+<p>The held-out set contained 76 questions, of which 67 were answerable and nine unanswerable. Eight shared pairs had an unverifiable verdict. The Qwen2.5‑1.5B‑Instruct filter checked 63 substantive answers at 0.5, preserved all 37 fully correct and fully supported answers, flagged 1 of 18 known incorrect or unsupported answers, and passed all 14 confirmed incorrect answers. The caught case concerned an unsupported answer on an unanswerable question. The private report also illustrates a missed error with its relevant policy wording and the separate audit rationale. Ask the project owner for the private Qwen report and the blinded correctness review.</p>
+<h3>Prior deployment trace</h3>
+<p>The previously deployed commit <code>11974e9</code> redirected <code>docs/index.html</code> to <code>docs/presentation-demo.html</code>. Its default D1500 label and model/condition controls routed browser-side authored text, including a courtesy-car source summary. Unmatched text could return a canned scenario through keyword matching or show no example. A simulated delay preceded the saved answer. The older D1000 and D1500 aggregate results were displayed separately from those authored answers. No model produced the public examples.</p>
+</section>
+</main></body></html>

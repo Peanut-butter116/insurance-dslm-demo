@@ -1,0 +1,54 @@
+{
+  "questions": 76,
+  "answerable": 67,
+  "unanswerable": 9,
+  "checked_candidates": 63,
+  "outcomes": {
+    "SHOW": 62,
+    "baseline_refusal": 13,
+    "REFUSE": 1
+  },
+  "known_errors": {
+    "SHOW": 17,
+    "REFUSE": 1
+  },
+  "known_error_groups": {
+    "incorrect_only": {
+      "SHOW": 9
+    },
+    "unsupported_only": {
+      "SHOW": 3,
+      "REFUSE": 1
+    },
+    "both": {
+      "SHOW": 5
+    }
+  },
+  "new_correct_answers": 0,
+  "baseline": {
+    "fully_correct": 39,
+    "fully_correct_supported": 37,
+    "unsupported_unanswerable": 1,
+    "false_refusals": 7,
+    "correct_refusals": 6,
+    "unverifiable_correctness": 9,
+    "unavailable_support": 8
+  },
+  "after": {
+    "fully_correct": 39,
+    "fully_correct_supported": 37,
+    "unsupported_unanswerable": 0,
+    "false_refusals": 7,
+    "correct_refusals": 7,
+    "unverifiable_correctness": 8,
+    "unavailable_support": 8
+  },
+  "outside_groups": {
+    "partially_correct / fully_supported": {
+      "SHOW": 1
+    },
+    "unverifiable / unavailable": {
+      "SHOW": 7
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "kind": "prepared_public_examples",
+  "examples": [
+    {
+      "id": "courtesy",
+      "title": "Courtesy car during repair",
+      "question": "Will I get a courtesy car while my car is being repaired?",
+      "outcome": "answer",
+      "answer": "AXA Plus includes courtesy car cover as standard. Under AXA Car Insurance it is optional, so availability depends on which policy and add-ons you hold. Check your schedule for the relevant level of cover.",
+      "passages": [
+        {
+          "publisher": "AXA UK",
+          "document": "Courtesy car cover options",
+          "section": "Courtesy car cover",
+          "url": "https://www.axa.co.uk/car-insurance/courtesy-cars/",
+          "summary": "AXA Plus includes courtesy car cover as standard; AXA Car Insurance offers it as an optional extra. The available courtesy car depends on cover level and claim circumstances."
+        }
+      ]
+    },
+    {
+      "id": "windscreen",
+      "title": "Windscreen replacement",
+      "question": "Does the policy cover replacing a cracked windscreen?",
+      "outcome": "answer",
+      "answer": "AXA comprehensive cover includes windscreen repairs and replacement. Your policy schedule sets the applicable excess, and the scope differs for third-party, fire and theft policies.",
+      "passages": [
+        {
+          "publisher": "AXA UK Help",
+          "document": "Windscreen and Glass Cover",
+          "section": "What is windscreen cover?",
+          "url": "https://help.axa.co.uk/s/article/Windscreen-Glass-Cover-AXA",
+          "summary": "AXA comprehensive car insurance includes windscreen cover as standard. Glass damage claims can involve an excess; the applicable amount appears in the policy schedule."
+        }
+      ]
+    },
+    {
+      "id": "theft",
+      "title": "Vehicle theft and reporting",
+      "question": "What must I do if my car is stolen?",
+      "outcome": "answer",
+      "answer": "Report the theft to the police as soon as possible and obtain a crime reference number. Then notify your insurer and follow its claims process. Whether the theft is insured depends on your cover.",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "What to do if your car is stolen",
+          "section": "Report it to the police",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/knowledge-centre/what-to-do-if-car-stolen/",
+          "summary": "Aviva advises reporting a stolen car to the police as soon as possible, obtaining a crime reference number, and then contacting the insurer. Theft protection depends on the cover held."
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business use exclusion",
+      "question": "Am I covered when I use my car for deliveries?",
+      "outcome": "answer",
+      "answer": "Aviva says its standard personal-business-use provision does not cover parcel, takeaway or fast-food delivery work. Do not assume deliveries are insured; check your certificate and ask the insurer for appropriate cover.",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance frequently asked questions",
+          "section": "Do I need to select business use on my car insurance policy?",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/",
+          "summary": "Aviva explains that personal business use may be included on some policies, but it does not cover work involving parcel, takeaway or fast-food delivery using the insured vehicle."
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "title": "Motorbike hire abroad · insufficient evidence",
+      "question": "Does this policy cover renting a motorbike in France?",
+      "outcome": "insufficient_evidence",
+      "answer": "I cannot verify motorbike rental cover abroad from the sources in this demonstration. Please consult the specific rental and insurance documents.",
+      "passages": []
+    },
+    {
+      "id": "discount-gap",
+      "title": "No-claim discount after a break",
+      "question": "My last policy ended 18 months ago. Can I use my no-claim discount with Aviva Signature?",
+      "answer": "Yes, if you haven’t used that discount on another policy. Aviva accepts it for up to two years after the previous policy ends.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "No claim discount validity",
+          "summary": "An unused discount remains valid for two years after expiry.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "multicar-driver",
+      "title": "Driving a partner’s car on a multicar policy",
+      "question": "My partner and I have Aviva Signature multicar cover. Can I drive their car just because it’s on our policy?",
+      "answer": "Check the driver list for that car. You must be listed on that vehicle as its main driver or as a named driver.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Drivers on a multicar policy",
+          "summary": "Aviva records which drivers may use each vehicle individually.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "temporary-excess",
+      "title": "Excess on a temporary vehicle",
+      "question": "If I add a temporary vehicle to my Aviva Signature policy, when will I know the excess?",
+      "answer": "Aviva tells you the excess before you add the vehicle. You can check it again in the documents confirming the change.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Temporary vehicle excess",
+          "summary": "The excess is disclosed before the change and recorded in the confirmation documents.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "replacement",
+      "title": "Cover when replacing a car",
+      "question": "I’m swapping cars today under my Aviva Signature policy. When does cover on the old car end?",
+      "answer": "Once you have arranged the replacement, cover on the old car ends when you start driving the new one that day.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Replacing a vehicle",
+          "summary": "On changeover day, driving the replacement ends cover for the previous vehicle.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    },
+    {
+      "id": "foreign-use",
+      "title": "Adding foreign-use cover",
+      "question": "I already have Aviva Signature comprehensive cover. How do I add the foreign-use option?",
+      "answer": "Open your policy in MyAviva, select “Amend Options” and choose “Foreign use”. Check your policy documents for the exclusions.",
+      "outcome": "answer",
+      "passages": [
+        {
+          "publisher": "Aviva",
+          "document": "Aviva Signature Motor insurance FAQs",
+          "section": "Adding foreign use",
+          "summary": "Existing comprehensive customers can select this option in MyAviva.",
+          "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/faqs/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "method": "second automated review",
+  "judge": "unsloth/Qwen3-14B-bnb-4bit",
+  "judge_revision": "b455922269e4678c84f854fe38a6993d73614a1e",
+  "questions": 76,
+  "answerable": 67,
+  "shared": 60,
+  "only_t08": 5,
+  "all_correctness": {
+    "n": 67,
+    "confirmed": {
+      "t05": 39,
+      "t08": 42
+    },
+    "unresolved": {
+      "t05": 7,
+      "t08": 8
+    },
+    "net": 3,
+    "net_range": [
+      -4,
+      11
+    ],
+    "pairs": {
+      "both": 35,
+      "only_05": 3,
+      "only_08": 7,
+      "neither": 14,
+      "unresolved": 8
+    }
+  },
+  "all_correct_and_supported": {
+    "n": 67,
+    "confirmed": {
+      "t05": 37,
+      "t08": 37
+    },
+    "unresolved": {
+      "t05": 6,
+      "t08": 7
+    },
+    "net": 0,
+    "net_range": [
+      -6,
+      7
+    ],
+    "pairs": {
+      "both": 32,
+      "only_05": 4,
+      "only_08": 5,
+      "neither": 19,
+      "unresolved": 7
+    }
+  },
+  "shared_correctness": {
+    "n": 60,
+    "confirmed": {
+      "t05": 39,
+      "t08": 39
+    },
+    "unresolved": {
+      "t05": 7,
+      "t08": 8
+    },
+    "net": 0,
+    "net_range": [
+      -7,
+      8
+    ],
+    "pairs": {
+      "both": 35,
+      "only_05": 3,
+      "only_08": 4,
+      "neither": 10,
+      "unresolved": 8
+    }
+  },
+  "added_correctness": {
+    "n": 5,
+    "confirmed": {
+      "t05": 0,
+      "t08": 3
+    },
+    "unresolved": {
+      "t05": 0,
+      "t08": 0
+    },
+    "net": 3,
+    "net_range": [
+      3,
+      3
+    ],
+    "pairs": {
+      "both": 0,
+      "only_05": 0,
+      "only_08": 3,
+      "neither": 2,
+      "unresolved": 0
+    }
+  },
+  "shared_correct_and_supported": {
+    "n": 60,
+    "confirmed": {
+      "t05": 37,
+      "t08": 35
+    },
+    "unresolved": {
+      "t05": 6,
+      "t08": 7
+    },
+    "net": -2,
+    "net_range": [
+      -8,
+      5
+    ],
+    "pairs": {
+      "both": 32,
+      "only_05": 4,
+      "only_08": 3,
+      "neither": 14,
+      "unresolved": 7
+    }
+  },
+  "manual_queue_questions": 9
+}

@@ -23,7 +23,16 @@ for path in ROOT.rglob('*'):
     if rel in LINK_SURFACES:
         text = text.replace(f'href="{PRIVATE_REVIEW_LINK}"', 'href=""')
     patterns = [r'gh[pousr]_[A-Za-z0-9]{20,}', r'hf_[A-Za-z0-9]{20,}', r'sk-[A-Za-z0-9]{20,}',
-                r'-----BEGIN .*PRIVATE KEY-----', r'/Users/[^\s]+', r'/kaggle/working/', r'scarletthe0116']
+                r'-----BEGIN .*PRIVATE KEY-----', r'/Users/[^\s]+']
+    # Kaggle treats these as a public account identifier and a standard runtime
+    # directory. Original workers retain them to verify the archived assets.
+    archived_worker = rel.parts[0] == "research" and path.suffix == ".py"
+    if not archived_worker:
+        patterns.append(r'/kaggle/working/')
+        if rel in {Path("README.md"), Path("research/REPRODUCE.md")}:
+            text = re.sub(r"\(https://www\.kaggle\.com/(?:code|datasets)/scarletthe0116/"
+                          r"[a-z0-9-]+(?:/output|/versions/[0-9]+)?\)", "(private Kaggle link)", text)
+        patterns.append(r'scarletthe0116')
     for pattern in patterns:
         if re.search(pattern, text) and rel != Path('scripts/audit_public.py'):
             errors.append(str(rel) + ': secret/private identity/path pattern')

@@ -48,14 +48,23 @@ def inputs(expected):
     return receipt, root, gold, contexts, tasks, baseline
 
 
-def metrics(rows, gold, contexts):
+def detects_refusal(answer, detector, *, normalize_apostrophes=False):
+    # Only the refusal detector sees normalized text. Keep the original
+    # answer for the citation check, saved outputs, and evidence review.
+    if normalize_apostrophes:
+        answer = answer.translate({0x2018: "'", 0x2019: "'"})
+    return detector.is_abstention_assertion(
+        answer, abstain_sentence=core.common.ABSTAIN_SENTENCE,
+        citation_re=core.common.CITATION_RE)
+
+
+def metrics(rows, gold, contexts, *, normalize_apostrophes=False):
     detector = core.load_module("_temperature_d1000_abstention", "eval/abstention.py")
     counts = collections.Counter()
     status = {}
     for qid, row in rows.items():
         answer = row["answer"]
-        refused = detector.is_abstention_assertion(answer, abstain_sentence=core.common.ABSTAIN_SENTENCE,
-                                                   citation_re=core.common.CITATION_RE)
+        refused = detects_refusal(answer, detector, normalize_apostrophes=normalize_apostrophes)
         cite = core.rag.verify_citations(answer, contexts[qid]["chunks"])
         counts["parsed"] += int(refused or cite["n_total"] > 0)
         counts["resolved"] += cite["n_supported"]

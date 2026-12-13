@@ -1,3 +1,0 @@
-# Only needed to reproduce the dev index/retrieval. Test uses saved contexts.
--r requirements.txt
-sentence-transformers

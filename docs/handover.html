@@ -38,7 +38,7 @@
 <section>
 <h2>Deploy a copy of the public site</h2>
 <p>Use Git, Python 3.11 or later, and access to the fork’s GitHub Pages settings. The public site requires no secrets, model weights, index, or GPU.</p>
-<pre><code>git clone --branch codex/live-inference-demo https://github.com/Peanut-butter116/insurance-dslm-demo.git
+<pre><code>git clone https://github.com/Peanut-butter116/insurance-dslm-demo.git
 cd insurance-dslm-demo
 python3 scripts/audit_public.py
 
@@ -51,7 +51,11 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory "$PREVIEW"</code></pre>
 </section>
 <section>
 <h2>Test a larger dataset privately</h2>
-<p>Use a separate private directory, the project’s research code, and your own approved policy corpus. Ask the owner for the reviewed research source snapshot containing <code>cloud/d2000_evaluation/infer.py</code> and its imports, the exact D2000 adapter and matched configuration, and the matched inference receipt. The public research checkout suffices to prepare and inspect a fixture. Running the model also needs a private Kaggle notebook, free T4 quota, the matching CUDA/PyTorch runtime and access to the pinned base model. Keep policy documents, indexed text, outputs and manifests in the private workspace.</p>
+<p>The batch script and research code now live together in the <a href="https://github.com/Peanut-butter116/uk-motor-insurance-dslm">main research repository</a>. Run the commands below from that checkout. See the <a href="https://github.com/Peanut-butter116/uk-motor-insurance-dslm/blob/main/REPRODUCE.md">execution guide</a> for private asset versions.</p>
+<pre><code>git clone https://github.com/Peanut-butter116/uk-motor-insurance-dslm.git
+cd uk-motor-insurance-dslm
+export RESEARCH_ROOT="$PWD"</code></pre>
+<p>Use a separate private directory, the project’s research code, and your own approved policy corpus. Ask the owner for the exact D2000 adapter and matched configuration, and the matched inference receipt. The public research checkout suffices to prepare and inspect a fixture. Running the model also needs a private Kaggle notebook, free T4 quota, the matching CUDA/PyTorch runtime and access to the pinned base model. Keep policy documents, indexed text, outputs and manifests in the private workspace.</p>
 <h3>Prepare inputs</h3>
 <p>Use UTF-8 JSON Lines. Each questions row has a unique <code>id</code>, non-empty <code>question</code> and optional <code>persona</code> (<code>end_user</code>, <code>handler</code> or <code>buyer</code>). Each contexts row has the matching <code>qid</code> and up to six ordered <code>chunks</code>. A chunk has <code>id</code>, <code>text</code>, and <code>meta</code> with the required citation fields below. An empty array is valid for a deliberate missing-evidence case. This fictional example can be shared.</p>
 <pre><code>{"id":"sample-01","question":"When does the fictional cover pay for glass repair?","persona":"end_user"}
@@ -60,13 +64,13 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory "$PREVIEW"</code></pre>
 <pre><code>cd "$RESEARCH_ROOT"
 python3 -m pip install -r requirements-retrieval.txt
 POLICY_QA_HOME="$PRIVATE_CORPUS" python3 src/ingest.py
-cd "$DEMO_REPO"
+cd "$RESEARCH_ROOT"
 python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" prepare \
   --questions "$PRIVATE_DIR/questions.jsonl" --index "$PRIVATE_CORPUS/chroma" \
   --output "$PRIVATE_DIR/prepared-with-retrieval"</code></pre>
 <p>The research ingestion module resolves its corpus from <code>POLICY_QA_HOME</code> when it contains the research <code>src/common.py</code>. Use a dedicated private research copy for <code>PRIVATE_CORPUS</code>, with its own PDFs and index. Never point ingestion at the historical index, because ingestion replaces its collection.</p>
-<p>With already prepared passages, the following command needs no index, model or GPU. Set <code>DEMO_REPO</code>, <code>RESEARCH_ROOT</code>, and <code>PRIVATE_DIR</code> to the three directories described above.</p>
-<pre><code>cd "$DEMO_REPO"
+<p>With already prepared passages, the following command needs no index, model or GPU. Set <code>PRIVATE_DIR</code> to the private input and output directory outside the research checkout.</p>
+<pre><code>cd "$RESEARCH_ROOT"
 python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" prepare \
   --questions "$PRIVATE_DIR/questions.jsonl" --contexts "$PRIVATE_DIR/contexts.jsonl" \
   --output "$PRIVATE_DIR/prepared"</code></pre>
@@ -80,7 +84,7 @@ python3 scripts/handover_batch.py --research-root "$RESEARCH_ROOT" inspect \
   --bundle "$PRIVATE_DIR/prepared" --responses "$PRIVATE_DIR/run-01/predictions/d2000/responses.jsonl"</code></pre>
 <p>Choose a fresh output directory for each run. Verify 0.5 with sampling enabled, top-p 1.0, top-k 50, a 700-token cap and seed 0 reset per question in <code>predictions/d2000/receipt.json</code>. The runner verifies the exact adapter hash and effective settings against the matched receipt. Inspect saved answers and passages only within the private workspace. The inspection command counts refusals, parse coverage and citation-ID resolution. Correctness and policy support require separate marking against reviewed references. These new results are outside the historical benchmark and do not update the website. To show any new example publicly, have its question, answer and excerpts explicitly cleared before adding an entry to the public bundle.</p>
 <h3>Optional private serving</h3>
-<p>The evaluated D2000 model ran in private Kaggle batch inference. Public Pages serves prepared examples. The demo repository’s older optional interactive backend has its own D1000/D1500 registry and release controls. Follow the <a href="https://github.com/Peanut-butter116/insurance-dslm-demo/blob/codex/live-inference-demo/docs/DEPLOYMENT.md">private deployment runbook</a> for that infrastructure. For a future approved server-side frontend, its secret names are <code>INFERENCE_API_URL</code>, <code>INFERENCE_API_TOKEN</code> and <code>DEMO_ACCESS_CODE</code>, plus proxy secrets only if that platform is separately approved. Its backend uses <code>PRIVATE_SERVING_MANIFEST</code>. An authenticated D2000 interactive route still needs the approved D2000 adapter, matching retrieval assets, exact decoding and release verification. Keep that route off the public site until verified.</p>
+<p>The evaluated D2000 model ran in private Kaggle batch inference. Public Pages serves prepared examples. The demo repository’s older optional interactive backend has its own D1000/D1500 registry and release controls. Follow the <a href="https://github.com/Peanut-butter116/insurance-dslm-demo/blob/main/docs/DEPLOYMENT.md">private deployment runbook</a> for that infrastructure. For a future approved server-side frontend, its secret names are <code>INFERENCE_API_URL</code>, <code>INFERENCE_API_TOKEN</code> and <code>DEMO_ACCESS_CODE</code>, plus proxy secrets only if that platform is separately approved. Its backend uses <code>PRIVATE_SERVING_MANIFEST</code>. An authenticated D2000 interactive route still needs the approved D2000 adapter, matching retrieval assets, exact decoding and release verification. Keep that route off the public site until verified.</p>
 </section>
 <section>
 <h2>Why the evaluated configuration is 0.5 with Qwen disabled</h2>

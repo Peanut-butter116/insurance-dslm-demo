@@ -1,6 +1,23 @@
 # Small Language Models for UK Motor Insurance Policy-Grounded Question Answering
 
-This Tech Mahindra Makers Lab project studies whether a small language model can answer UK motor insurance questions from retrieved policy wording and refuse when the wording is insufficient. This repository gives Rama, Tushar and the next developer the demo, the original research entry points, and a route from the headline results back to the evidence.
+This Tech Mahindra Makers Lab project studies whether a small language model can answer UK motor insurance questions from retrieved policy wording and refuse when the wording is insufficient. At each temperature, the automated review confirmed **37 fully correct and supported answers out of 67 answerable questions (55.2%)**. Only 32 questions met both criteria at both temperatures. At the selected setting of 0.5, the model also declined six of nine unanswerable questions.
+
+## Final deliverables
+
+Sijia He prepared these three editable documents for the Tech Mahindra Makers Lab internship. Open a filename and select **Download raw file** on GitHub to read it in Word or PowerPoint.
+
+| File | When to use it |
+| --- | --- |
+| [TechM_Presentation.pptx](deliverables/TechM_Presentation.pptx) | Start here for the project overview. The 15 main slides cover the use case, training, evaluation, demo and recommendations. Use Presenter View for the embedded notes and the four appendix slides for detailed comparisons. |
+| [TechM_White_Paper.docx](deliverables/TechM_White_Paper.docx) | Read Sections 1–4 for the research question, related work, datasets and methods. Sections 5–9 compare models, training sets, retrieval, temperature and the Qwen checker. Section 10 discusses limitations and conclusions. Appendix A explains how to reconstruct the measures. |
+| [TechM_Internship_Report.docx](deliverables/TechM_Internship_Report.docx) | Read this one-page reflection for Sijia’s contributions, what she learnt from the experiments and acknowledgements to her mentors and the Makers Lab team. |
+
+## Navigate the repository
+
+- **Watch the demonstration.** Open the [demo and manual](#try-the-demo). Compare “Courtesy car during repair” with “Motorbike hire abroad” to see how the available wording changes the response.
+- **Check a result.** Use the [evidence index](#find-the-evidence) to match a claim to its metric, scoring code and aggregate CSV or JSON. The [paired review](research/reports/d2000_ministral3b_evaluation/shared_correctness_aggregate.json) distinguishes the 60 questions attempted at both settings from all 67 answerable questions.
+- **Run the software locally.** Follow the [clean-checkout walkthrough](#clean-checkout-walkthrough) to test the code and process two fictional records without model weights.
+- **Repeat an experiment.** Use the [experiment index](#reproduce-an-experiment) and [execution guide](research/REPRODUCE.md) for commands, versions and access requirements. For new questions, follow the [private batch instructions](#run-a-larger-private-dataset).
 
 ## Try the demo
 
@@ -11,6 +28,24 @@ This Tech Mahindra Makers Lab project studies whether a small language model can
 | [User manual](https://peanut-butter116.github.io/insurance-dslm-demo/handover.html) | Demo walkthrough, deployment and private batch instructions. |
 
 GitHub Pages replays saved material without signing in. Actual model inference runs in the authorised private GPU environment. See the [private batch commands](#run-a-larger-private-dataset) to ask new questions. The demo baseline uses temperature 0.5 with the Qwen check disabled.
+
+## Directory map
+
+| Location | Purpose |
+| --- | --- |
+| [deliverables/](deliverables/) | Final presentation, white paper and internship report. |
+| [docs/](docs/) | Website, [example data](docs/public-examples.json), [test viewer](docs/test-set.html), [manual](docs/handover.html) and deployment notes. |
+| [app.py](app.py) and [gradio_app.py](gradio_app.py) | Streamlit and Gradio interfaces. The published static demo lives in `docs/`. |
+| [client/](client/), [backend/](backend/) and [config/](config/) | Inference client, optional API, runtime configuration and model registry. |
+| [deploy/](deploy/) and [notebooks/](notebooks/) | Deployment materials and the [supervised Kaggle demo](notebooks/kaggle_supervised_demo.ipynb). |
+| [research/src/](research/src/) and [research/configs/](research/configs/) | Policy ingestion, retrieval, prompts and experiment configuration. |
+| [research/experiments/](research/experiments/) and [research/cloud/](research/cloud/) | Training utilities, export and inference workers, and Kaggle job builders grouped by experiment. |
+| [research/eval/](research/eval/), [research/scripts/](research/scripts/) and [research/research_lab/](research/research_lab/) | Refusal checks, semantic judging, dataset eligibility and review imports. |
+| [research/reports/](research/reports/) | [Topic distribution](research/reports/d1000_d2000_distribution_audit/) and [final evaluation](research/reports/d2000_ministral3b_evaluation/) with aggregate results and prompts. |
+| [scripts/](scripts/) | [Batch processing](scripts/handover_batch.py), deployment utilities and the [public-file audit](scripts/audit_public.py). |
+| [tests/](tests/) and [workflows](.github/workflows/) | Automated checks for the demo, API, data handling and deployment. |
+
+The public-file audit recognises the three reviewed Office documents by path and SHA-256 digest. When replacing a document, review its content, notes and embedded files before updating its digest in the audit script. Keep private inputs and model assets outside the repository.
 
 ## Reproduce an experiment
 
@@ -28,18 +63,6 @@ Run the commands below from `research/` unless a row says otherwise. A staging c
 | Evidence support and blinded correctness | [Evidence grader](research/cloud/d2000_evaluation/evidence_grade.py), [blinded second review](research/cloud/d2000_evaluation/shared_correctness.py), [stager](research/cloud/d2000_evaluation/stage_shared_correctness.py). `python -m cloud.d2000_evaluation.stage_shared_correctness "$RUN_DIR/review" "$ORIGINAL_GRADE_RECEIPT" "$CATCHUP_RECEIPT"` | Both saved outputs, references, applicable wording, original grades and approved private GPU grader. | Private paired grades, nine-case human-review queue and [aggregate judgments](research/reports/d2000_ministral3b_evaluation/shared_correctness_aggregate.json). |
 | Qwen post-generation check | [Decision worker](research/cloud/d2000_evaluation/qwen_postcheck.py), [stager](research/cloud/d2000_evaluation/stage_qwen_postcheck.py). `python -m cloud.d2000_evaluation.stage_qwen_postcheck "$RUN_DIR/qwen" "$TOPIC_NOTEBOOK_PY"` | Exact 0.5 candidates and passages, private anchors, pinned Qwen and offline CPU wheelhouse. | Private binary decisions, joined to the audit afterwards, and [aggregate outcomes](research/reports/d2000_ministral3b_evaluation/qwen_postcheck_aggregate.json). |
 | Test browser, private batch and release | [Private browser](research/cloud/d2000_evaluation/test_set_browser.py), [batch CLI](scripts/handover_batch.py), [public audit](scripts/audit_public.py). `python -m cloud.d2000_evaluation.stage_test_set_browser "$RUN_DIR/browser"` or from root `python scripts/audit_public.py`. | Private browser needs the matched outputs and baseline receipt. Public checks and fixture need only the checkout. | Browser with private evidence mapping, batch receipts and public-asset scan. |
-
-### Directory map
-
-| Path | Contents |
-| --- | --- |
-| [`docs/`](docs/) | GitHub Pages files, including the illustrative examples, test set and manual. |
-| [`scripts/`](scripts/) | Demo utilities, private batch entry point and public-asset audit. |
-| [`backend/`](backend/) | Optional service and model integration. |
-| [`research/cloud/`](research/cloud/) | Original hosted workers and Kaggle job builders, grouped by run. |
-| [`research/experiments/`](research/experiments/), [`research/src/`](research/src/), [`research/eval/`](research/eval/) | Shared training, retrieval, generation and scoring code. |
-| [`research/reports/`](research/reports/) | Public aggregate results, prompts and supporting audit scripts. |
-| [`tests/`](tests/) | Public demo tests. |
 
 ### Clean-checkout walkthrough
 

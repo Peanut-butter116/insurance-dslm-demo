@@ -1,5 +1,8 @@
 # UK motor insurance Q&A demo website
 
+> **Student research project**
+> Sijia He developed this prototype during her internship at Tech Mahindra Makers Lab in London. It is for education and research only. Commercial or industrial use is not permitted. The saved responses are experimental and should not be used to make insurance or claims decisions.
+
 **[Main research repository](https://github.com/Peanut-butter116/uk-motor-insurance-dslm)** | [Final documents](https://github.com/Peanut-butter116/uk-motor-insurance-dslm/tree/main/deliverables) | [Data catalogue](https://github.com/Peanut-butter116/uk-motor-insurance-dslm/blob/main/data/README.md) | [Reproduce the research](https://github.com/Peanut-butter116/uk-motor-insurance-dslm/blob/main/REPRODUCE.md)
 
 This repository hosts the public website for the Tech Mahindra Makers Lab project. Use the main research repository for training, evaluation, private batches and the final internship handover.
